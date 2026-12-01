@@ -16,7 +16,7 @@ function search(q){
   });
   return cols;
 }
-const SETS={"調整用":require("./search_cases.js"),"別問題集":require("./search_cases_holdout.js")};
+const SETS={"調整用":require("./search_cases.js"),"別問題集":require("./search_cases_holdout.js"),"Fable指摘":require("./search_cases_fable.js")};
 for(const [nm,CASES] of Object.entries(SETS)){
   let t1=0,t3=0,n=0,len=0,none=0;const bad=[];
   CASES.forEach(([q,want])=>{

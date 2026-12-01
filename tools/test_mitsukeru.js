@@ -233,6 +233,20 @@ ok("①でさがす → 結果が出ている", d.querySelectorAll("#list h3:not
 ok("①でさがす → 炎センサが出る", d.querySelector("#list h3:not(.ghead)").textContent.indexOf("炎センサ") >= 0,
   d.querySelector("#list h3:not(.ghead)").textContent);
 
+/* 2026-12-01 追加（Fable 指摘1・4） */
+ok("①でさがす → センサの列だけ検索し、アクションは種類のボタンで出す",
+  d.querySelectorAll("#list .ghead.a").length === 1 && d.querySelectorAll("#list [data-acat]").length >= 4);
+ok("①でさがす → 主ボタンの道でも④のテーマに文が入る", $("theme").value.indexOf("ストーブがついたままか") >= 0, $("theme").value);
+d.querySelector("#list [data-acat]").click();
+ok("種類のボタン → アクション装置が出る", d.querySelectorAll("#list h3:not(.ghead)").length > 0 &&
+  [...d.querySelectorAll("#list .ghead")].every(g => g.classList.contains("a")));
+ok("種類のボタン → もう案内は出ない", d.querySelectorAll("#list [data-acat]").length === 0);
+ok("種類のボタン → その種類のチップが選ばれて見える", !!d.querySelector("#chips-a .chip[aria-pressed=\"true\"]"));
+$("q").value = "ひとがくる"; $("q").dispatchEvent(new w.Event("input"));
+ok("種類を押したあとに打つと、種類の絞りこみが外れて0件にならない（Fable 2回目 指摘4）",
+  !d.querySelector("#chips-a .chip[aria-pressed=\"true\"]") && d.querySelectorAll("#list h3:not(.ghead)").length > 0);
+$("q").value = ""; $("q").dispatchEvent(new w.Event("input"));
+$("theme").value = "";
 $("t-find0").click();
 $("m-go-memo").click();
 ok("④のテーマに入れる → ④が開く", shown($("p-memo")));
@@ -243,9 +257,10 @@ $("m-go-stuck").click();
 ok("⑤へ持っていく → ⑤が開く", shown($("p-stuck")));
 ok("⑤のテーマに文が入る", $("g-theme").value.indexOf("ストーブがついたままか") >= 0, $("g-theme").value);
 ok("⑤の「自分が考えた案」も埋まる", $("g-mine").value.trim().length > 0);
-ok("⑤の困りごとは「テーマや案が思いつかない」になる",
+/* 2026-12-01 変更：⓪で文がそろっているので「思いつかない」ではなく「どの装置か分からない」（Fable 指摘13） */
+ok("⑤の困りごとは「どの装置を使えばいいか分からない」になる",
   $("g-kinds").querySelector('.chip[aria-pressed="true"]') &&
-  $("g-kinds").querySelector('.chip[aria-pressed="true"]').textContent.indexOf("思いつかない") >= 0);
+  $("g-kinds").querySelector('.chip[aria-pressed="true"]').textContent.indexOf("どの装置") >= 0);
 ok("⑤は「行きづまったところ」だけが残る（そこは生徒が書く）",
   txt("g-gate").indexOf("行きづまった") >= 0, txt("g-gate"));
 

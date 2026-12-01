@@ -449,9 +449,9 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
 .bhead .count{margin:0}
 
 /* ⓪ */
-.hero{padding:8px 0 20px}
+.hero{padding:4px 0 10px}
 .hero-k{margin:0 0 6px;font-size:13px;color:var(--sub)}
-.hero-t{margin:0 0 10px;font-family:var(--f-head);font-weight:900;font-size:clamp(24px,3.2vw,34px);line-height:1.35}
+.hero-t{margin:0 0 6px;font-family:var(--f-head);font-weight:900;font-size:clamp(20px,2.4vw,28px);line-height:1.35}
 .hero-d{margin:0 0 12px;color:#3A4250;max-width:40em}
 .pills{display:flex;flex-wrap:wrap;gap:8px}
 .pill-i{font-size:12px;padding:4px 12px;border-radius:999px;background:#fff;border:1px solid var(--line);color:#3A4250}
@@ -682,12 +682,28 @@ footer{max-width:1320px;padding:28px 24px 48px;font-size:12px;line-height:1.8}
 .cbadges{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
 .cbadges .badge{margin:0}
 .cbadges .eq-badge{margin:0 0 0 auto;font-weight:700}
+/* ---- 2026-12-01 生徒目線レビュー（Fable）で直したところ ---- */
+#m-work,#m-build,#count,#theme{scroll-margin-top:96px}
+.eq-panel.off{padding:8px 16px}
+.eq-panel.off #eq-summary{display:none}
+.a-next{margin:18px 0 6px;padding:14px 16px;border:2px dashed var(--line2);border-radius:14px;background:#FFFBF2}
+.a-next p{margin:6px 0 10px;font-size:14px}
+.a-next .chips{display:flex;flex-wrap:wrap;gap:8px}
+.a-next .chip{min-height:44px;font-size:15px}
+.miss{outline:3px solid #C0392B !important;outline-offset:3px}
+#save-status.ng{color:#B3261E;font-weight:700}
+.m-kchip small{display:block;font-size:11px;font-weight:400;opacity:.8;margin-top:1px}
+.copyrow{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:8px 0 2px}
+.copybtn{min-height:40px}
+.copymsg{font-size:13px;font-weight:700;color:#16603F}
 /* ---- 狭い画面 ---- */
 @media (max-width:1180px){
   .find-grid{grid-template-columns:200px minmax(0,1fr)}
   .tray{grid-column:1 / -1;position:sticky;bottom:0;top:auto;z-index:15;order:3}
   .tray-card{flex-direction:row;flex-wrap:wrap;align-items:center;padding:12px 14px;border-radius:14px 14px 0 0;gap:8px}
-  .tray-h,.tjudge,.tray-msg{display:none}
+  .tray-h,.tjudge{display:none}
+  .tray-msg{flex-basis:100%;order:9;font-size:13px;font-weight:700}
+  .tray-msg:empty{display:none}
   .tslot{flex:1 1 0;min-width:0;padding:6px 10px}
   .tslot .lb{font-size:11px}
   .tray-go{width:auto;margin:0}
@@ -713,9 +729,10 @@ footer{max-width:1320px;padding:28px 24px 48px;font-size:12px;line-height:1.8}
   .farr{transform:rotate(90deg);height:24px}
   .builder{padding:18px}
   .tslot .val{font-size:13px}
-  button.main.tray-go{font-size:0;width:48px;min-width:48px;height:48px;padding:0;flex-shrink:0}
+  button.main.tray-go{font-size:0;width:auto;min-width:72px;height:48px;padding:0 12px;flex-shrink:0;gap:4px}
+  button.main.tray-go::before{content:"④へ";font-size:15px;font-weight:700}
   .tray-go svg{width:20px;height:20px}
-  .tslot .lb{font-size:10px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .tslot .lb{font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
   .tslot .val{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 }
 @media (max-width:520px){
@@ -726,6 +743,10 @@ footer{max-width:1320px;padding:28px 24px 48px;font-size:12px;line-height:1.8}
   .tab-btn{padding:0 10px 0 6px;font-size:13px}
   .tab-join{width:10px}
   .hero-t br{display:none}
+  .m-ab{display:flex;flex-wrap:wrap;gap:6px}
+  .m-ab .m-b{flex:1 1 0;min-height:44px;font-size:14px}
+  .hint .hw{min-height:44px}
+  .chip{min-height:44px}
   .pgrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
   .pname{font-size:14px}
   .pdesc{display:none}
@@ -908,6 +929,7 @@ footer{max-width:1320px;padding:28px 24px 48px;font-size:12px;line-height:1.8}
       <p class="preview-k">できあがる もんだいの文</p>
       <p class="m-sentence" id="m-sentence"></p>
     </div>
+    <div class="copyrow"><button type="button" class="sub copybtn" id="m-copy" disabled>この文をコピー</button><span class="copymsg" id="m-copymsg" role="status" aria-live="polite"></span></div>
     <p class="gate" id="m-gate" role="status" aria-live="polite"></p>
     <div class="btnrow side-btns">
       <button class="main" id="m-go-find" disabled>①でこの装置をさがす</button>
@@ -946,9 +968,9 @@ footer{max-width:1320px;padding:28px 24px 48px;font-size:12px;line-height:1.8}
   <aside class="tray" id="tray" aria-label="わたしの設計">
     <div class="tray-card">
       <div class="tray-h"><span>わたしの設計</span><span class="tray-n" id="tray-n">0 / 2 えらんだ</span></div>
-      <div class="tslot s" id="tray-s"><span class="tph"></span><span class="tt"><span class="lb">気づく（センサ）</span><span class="val">まだ えらんでいません</span></span></div>
+      <div class="tslot s" id="tray-s"><span class="tph"></span><span class="tt"><span class="lb">センサ（気づく）</span><span class="val">まだ えらんでいません</span></span></div>
       <p class="tjudge"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v16M6 14l6 6 6-6"/></svg>判断（プログラム）― 条件は設計メモで決める</p>
-      <div class="tslot a" id="tray-a"><span class="tph"></span><span class="tt"><span class="lb">動かす・知らせる（アクション）</span><span class="val">まだ えらんでいません</span></span></div>
+      <div class="tslot a" id="tray-a"><span class="tph"></span><span class="tt"><span class="lb">アクション（動かす・知らせる）</span><span class="val">まだ えらんでいません</span></span></div>
       <button type="button" class="main tray-go" id="tray-go">④ 設計メモを書く<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
       <p class="tray-msg" id="tray-msg" role="status" aria-live="polite"></p>
     </div>
@@ -1001,6 +1023,7 @@ footer{max-width:1320px;padding:28px 24px 48px;font-size:12px;line-height:1.8}
   </div>
   <aside class="split-side">
     <div class="preview"><p class="preview-k">わたしの設計</p><div class="sentence" id="sent"></div></div>
+    <div class="copyrow"><button type="button" class="sub copybtn" id="sent-copy">わたしの設計をコピー</button><span class="copymsg" id="sent-copymsg" role="status" aria-live="polite"></span></div>
     <p id="save-status" role="status" aria-live="polite"></p>
     <div class="btnrow side-btns">
       <button class="main" id="save">この設計を保存する</button>
@@ -1404,7 +1427,7 @@ var DEV = [
 {id:'s-jinkan',t:'s',c:'人・タッチ',n:'人感センサ',
  d:"人の動きなどに反応するセンサ。何に反応するかは機種によって異なる。",
  y:['人が来たら','だれか近づいたら','人がいるか調べたい','だれもいないとき','見はりたい'],
- k:['高齢者','見守り','防犯','留守','人','ふしんしゃ','こうれいしゃ','みまもり','しょうえね','にんかん','ひと','ちかづく','しんにゅう','ぼうはん','るす','むじん','だれか','近づく','通る','とおる','いるかどうか','せきゅりてぃ','走る人','はしる人','走り回る'],
+ k:['高齢者','見守り','防犯','留守','人','ふしんしゃ','こうれいしゃ','みまもり','しょうえね','にんかん','ひと','ちかづく','しんにゅう','ぼうはん','るす','むじん','だれか','近づく','通る','とおる','いるかどうか','せきゅりてぃ','走る人','はしる人','走り回る','くま','クマ','熊','しか','シカ','鹿','ねこ','猫','どうぶつ','動物','いぬ','犬','きつね','たぬき','ひとがきた','人が来た','ひとがくる','クマが出た','くまがでた','熊が出た','畑に入った','はたけにはいった'],
  u:'人が来たら明かりや音で知らせる。防犯・省エネのしくみに。',
  w:"「反応しない＝人がいない」とは限らない。静止した人にも反応するか、使う機種で確かめよう。"},
 {id:'s-button',t:'s',c:'人・タッチ',n:'押しボタンセンサ',
@@ -1433,7 +1456,7 @@ var DEV = [
 {id:'s-ondo-se',t:'s',c:'温度・湿度',n:'接触型温度センサ',
  d:"測りたい場所にセンサを置き、温度を調べる。測定範囲や精度は機種による。",
  y:['温度をはかりたい','暑くなったら','寒くなったら','30℃をこえたら'],
- k:['熱中症','暖房','冷房','気温','温度','おんどかんり','ねっちゅうしょう','だんぼう','れいぼう','おんど','あつい','さむい','ど','ひえる','おんだん','暑い','寒い','暑さ','寒さ','熱い','室温','しつおん','温度をはかる','おんどをはかる','あつさ','さむさ','なんど'],
+ k:['熱中症','暖房','冷房','気温','温度','おんどかんり','ねっちゅうしょう','だんぼう','れいぼう','おんど','あつい','さむい','ど','ひえる','おんだん','暑い','寒い','暑さ','寒さ','熱い','室温','しつおん','温度をはかる','おんどをはかる','あつさ','さむさ','なんど','こおる','凍る','こおった','凍った','凍結','とうけつ','こおり','氷','つるつる','れいど','0度'],
  u:'室温が上がったら扇風機、下がったらヒーター、という制御に。'},
 {id:'s-shitsudo',t:'s',c:'温度・湿度',n:'湿度センサ',
  d:'空気のしめり具合（湿度）をはかる。',
@@ -1443,7 +1466,7 @@ var DEV = [
 {id:'s-ondo-b',t:'s',c:'温度・湿度',n:'温度センサ（内蔵）',b:1,
  d:'micro:bit本体の温度センサ。おおよその気温がわかる。',
  y:['気温をだいたい知りたい','部品なしで温度を使いたい'],
- k:['ないぞう','おんど','きおん','ほんたい','だいたいのおんど'],
+ k:['ないぞう','おんど','きおん','ほんたい','だいたいのおんど','こおる','凍る','こおった','凍結','とうけつ'],
  u:'まずはこれで試作。正確さが必要なら接触型温度センサへ。',
  w:'基板の熱の影響を受けるため、正確な計測には向きません。'},
 
@@ -1506,7 +1529,7 @@ var DEV = [
 {id:'s-kyori',t:'s',c:'きょり・通過・障害物',n:'光距離センサ',
  d:'物までのきょりを光ではかる。近づいた・はなれたがわかる。',
  y:['近づいたら','きょりをはかりたい','どれくらい近いか','ぶつかりそう'],
- k:['きょり','ちかづく','はなれる','そくてい','ちかい','とおい','距離','近い','遠い','なんせんち','どれくらい'],
+ k:['きょり','ちかづく','はなれる','そくてい','ちかい','とおい','距離','近い','遠い','なんせんち','どれくらい','雪','ゆき','積もる','つもる','つもった','積雪','せきせつ','雪の高さ'],
  u:'一定より近づいたら止める・知らせる、という安全のしくみに。'},
 {id:'s-ibutsu',t:'s',c:'きょり・通過・障害物',n:'異物検知センサ',
  d:'そこに物があるかどうかを検知する。',
@@ -1528,7 +1551,7 @@ var DEV = [
 {id:'s-omosa',t:'s',c:'重さ・磁気・開閉',n:'重さセンサ',
  d:'重さをはかる。物がのったか、どれだけ入っているかがわかる。',
  y:['重さをはかりたい','物がのったら','残りがどれくらいか','ざいこ','のこりが少なくなったら'],
- k:['はかる','在庫','残量','発注','重さ','はつちゅう','ざんりょう','おもさ','じゅうりょう','はかり','のせる','ざいこ','のこり','たいじゅう','おもい','体重','へった','すくない','ぐらむ'],
+ k:['はかる','在庫','残量','発注','重さ','はつちゅう','ざんりょう','おもさ','じゅうりょう','はかり','のせる','ざいこ','のこり','たいじゅう','おもい','体重','へった','すくない','ぐらむ','屋根の雪','やねのゆき','雪の重さ'],
  u:'残量を見て「少なくなったら知らせる」自動発注のしくみに。'},
 {id:'s-jiki',t:'s',c:'重さ・磁気・開閉',n:'磁気スイッチセンサ',
  d:'磁石が近づいたことを検知する。',
@@ -1538,7 +1561,7 @@ var DEV = [
 {id:'s-kaihei',t:'s',c:'重さ・磁気・開閉',n:'開閉検知センサ',
  d:'ドアや窓、ふたの開け閉めを検知する。',
  y:['ドアが開いたら','まどが開いていたら','ふたを閉め忘れた','冷蔵庫','あけっぱなしをなくしたい'],
- k:['閉め忘れ','戸締まり','節電','冷蔵庫','れいぞうこ','しょうえね','ぼうはん','かいへい','どあ','まど','あける','しめる','ふた','とじる','しめわすれ','ドア','とびら','扉','窓','ひらく','開く','しまる','閉まる','あけっぱなし','あいた'],
+ k:['閉め忘れ','戸締まり','節電','冷蔵庫','れいぞうこ','しょうえね','ぼうはん','かいへい','どあ','まど','あける','しめる','ふた','とじる','しめわすれ','ドア','とびら','扉','窓','ひらく','開く','しまる','閉まる','あけっぱなし','あいた','かぎ','鍵','かぎをしめた','しめたか','しめた','戸じまり','とじまり'],
  u:'閉め忘れを知らせる。防犯・省エネのテーマで使いやすい。'},
 
 /* ---------- センサ：動き・音・時間 ---------- */
@@ -1569,7 +1592,7 @@ var DEV = [
 {id:'s-camera',t:'s',c:'パソコンと組み合わせる',n:'カメラAI画像センサ（パソコンのカメラ）',
  d:'パソコンのカメラで撮った映像をAIが判別する。形や物の種類を見分けられる。',
  y:['見た目で判断したい','人の顔','物の種類を見分けたい','マスクをしているか','顔を見わけたい'],
- k:['かめら','がぞう','えーあい','ai','みわける','はんべつ','かお','カメラ','画像','顔','見わける','しゃしん','にんしき'],
+ k:['かめら','がぞう','えーあい','ai','みわける','はんべつ','かお','カメラ','画像','顔','見わける','しゃしん','にんしき','くま','クマ','熊','しか','シカ','鹿','どうぶつ','動物','なにがきた','何が来た','クマが出た','くまがでた','熊が出た','畑に入った','はたけにはいった'],
  u:'センサでは難しい「見て判断する」を実現できる。'},
 {id:'s-voice',t:'s',c:'パソコンと組み合わせる',n:'音声認識判別（パソコン）',
  d:'話した言葉を聞き取って判別する。声で操作できる。',
@@ -1592,7 +1615,7 @@ var DEV = [
 {id:'a-servo',t:'a',c:'動かす・回す',n:'回転モータ（サーボモータ）',
  d:'角度を指定して回す。決まったところまで動かせる。',
  y:['ふたを開けたい','ゲートを開けたい','角度を決めて動かしたい','うでを動かしたい','ふたをあけたい'],
- k:['開閉','ゲート','角度','さーぼ','かいてん','かくど','ひらく','とじる','げーと','ばー','うで','動かす','うごかす','回す','まわす','ふた','とびら','あーむ','かたむける'],
+ k:['開閉','ゲート','角度','さーぼ','かいてん','かくど','ひらく','とじる','げーと','ばー','うで','動かす','うごかす','回す','まわす','ふた','とびら','あーむ','かたむける','自動ドア','じどうドア','じどうどあ','ドア','どあ'],
  u:'ゲートの開閉、えさやりのふた、日よけの開閉など。'},
 {id:'a-dc',t:'a',c:'動かす・回す',n:'DCモータ（扇風機用）',
  d:'ぐるぐる回し続ける。風を送るのに使う。',
@@ -1641,12 +1664,12 @@ var DEV = [
 {id:'a-led-b',t:'a',c:'見せる・音で知らせる',n:'LED画面（内蔵）',b:1,
  d:'micro:bit本体の25個のLED。文字やマークを表示できる。',
  y:['まず光らせたい','○や×を出したい','部品なしで知らせたい','光らせたい','マークを出したい'],
- k:['ないぞう','えるいーでぃー','ひかる','まる','ばつ','ほんたい','がめん','光らせる','ひからせる','led','てんとう','まーく','マーク','絵','え'],
+ k:['ないぞう','えるいーでぃー','ひかる','まる','ばつ','ほんたい','がめん','光らせる','ひからせる','led','てんとう','まーく','マーク','絵','え','しらせて','知らせて','おしえて','教えて'],
  u:'試作の第一歩。動いているかの確認にも使う。'},
 {id:'a-onsei',t:'a',c:'見せる・音で知らせる',n:'音声発生装置（録音再生装置）',
  d:'自分で録音した声を再生する。言葉で伝えられる。',
  y:['声で知らせたい','注意をうながしたい','言葉で伝えたい','目が見えにくい人に','しゃべらせたい','アナウンスしたい'],
- k:['案内','注意','音声','呼びかけ','ばりあふりー','しかくしょうがい','よびかけ','おんせい','こえ','ろくおん','さいせい','はなす','あんない','ちゅうい','しゃべる','声','あなうんす'],
+ k:['案内','注意','音声','呼びかけ','ばりあふりー','しかくしょうがい','よびかけ','おんせい','こえ','ろくおん','さいせい','はなす','あんない','ちゅうい','しゃべる','声','あなうんす','しらせて','知らせて','おしえて','教えて'],
  u:"文字を見なくても内容を伝えたい場面に。音量、周囲の音、相手の聞こえ方を考える。"},
 {id:'a-ongaku-b',t:'a',c:'見せる・音で知らせる',n:"音・メロディー（V2スピーカー内蔵）",b:1,
  d:"音やメロディーで合図する。V2は内蔵スピーカーで鳴らせる。",
@@ -1898,7 +1921,8 @@ function bigrams(s){
 /* 「〜たら」「〜したい」のように、意味を持たない語尾・助詞は無視する */
 var STOPBG = ['して','てい','いる','たい','たら','なっ','った','なる','する','せる','れる','られ',
   'ます','です','こと','もの','ない','から','ので','よう','など','とき','いた','あっ','でき',
-  'とき','ため','ように','にな','になっ','くな','るよ','しま','ちゃ','けど','けれ'];
+  'とき','ため','ように','にな','になっ','くな','るよ','しま','ちゃ','けど','けれ',
+  'てほ','ほし','しい','らん'];   /* 〜してほしい・〜わからん（2026-12-01） */
 function weights(bg){
   return bg.map(function(g){
     if(STOPBG.indexOf(g)>=0) return 0;
@@ -1985,7 +2009,7 @@ function renderChips(){
   $('chips-a').innerHTML = chipHtml(CATS_A,true);
   Array.prototype.forEach.call(document.querySelectorAll('#chips-s .chip,#chips-a .chip'),function(b){
     b.onclick=function(){
-      state.type=''; state.cat = (state.cat===b.dataset.cat) ? '' : b.dataset.cat;
+      state.type=''; state.from0=false; state.cat = (state.cat===b.dataset.cat) ? '' : b.dataset.cat;
       renderChips(); renderList();
     };
   });
@@ -2128,11 +2152,25 @@ function renderList(){
       ? '<div class="grid">'+g.list.map(cardHtml).join('')+'</div>'
       : '<div class="pgrid">'+g.list.map(tileHtml).join('')+'</div>';
   });
+  if(state.from0 && state.type==='s'){
+    h+='<div class="a-next"><h3 class="ghead a">'+TLABEL.a+'</h3>'
+      +'<p>センサで気づいたら、<b>どう助ける？</b> 近いものを押すと、その種類の装置が出ます。</p><div class="chips">'
+      +actCatsOrder().map(function(c){ return '<button type="button" class="chip act" data-acat="'+esc(c)+'">'+esc(c)+'</button>'; }).join('')
+      +'</div></div>';
+  }
   $('list').innerHTML=h;
+  Array.prototype.forEach.call(document.querySelectorAll('#list [data-acat]'),function(b){
+    b.onclick=function(){
+      /* 種類はチップの選択として見えるので、type はしぼらない（打ちなおしたときに見えない絞りこみを残さない） */
+      state.type=''; state.cat=b.dataset.acat; state.q=''; state.from0=false; $('q').value='';
+      renderChips(); renderList();
+      $('count').scrollIntoView({behavior:'smooth',block:'start'});
+    };
+  });
   $('empty').hidden = n>0;
   $('empty').textContent=eqRoom() && !eqShowAll ? '見つかりませんでした。違う言葉で探すか、上の「使えない」装置も表示する設定で資料を確認できます。' : '見つかりませんでした。違う言葉でためしてみよう（例：あつい・ひかり・しらせる）。';
   var label = (state.q||state.cat) ? n+'件 見つかりました' : '全'+n+'件（言葉を入れるか、上のボタンでしぼりこもう）';
-  $('count').textContent=(state.type==='s'?'センサ・入力を選択中：':state.type==='a'?'アクション装置を選択中：':'')+label;
+  $('count').textContent=(state.from0&&state.type==='s'?'⓪のことばで センサをさがしました：':state.type==='s'?'センサ・入力を選択中：':state.type==='a'?'アクション装置を選択中：':'')+label;
   Array.prototype.forEach.call(document.querySelectorAll('#list .pick'),function(b){
     b.onclick=function(){ pick(b.dataset.id); };
   });
@@ -2271,11 +2309,19 @@ function formMemo(){
   return m;
 }
 function saveGateOk(){
-  if(memo.s&&memo.a&&$('cond').value.trim()&&$('act').value.trim()) return true;
-  $('save-status').className='';
-  $('save-status').textContent='センサ・アクション装置を選び、動かす条件と動作を記入してから保存しよう。';
+  var need=[[!memo.s,'センサ','slot-s'],[!memo.a,'アクション装置','slot-a'],
+            [!$('cond').value.trim(),'動かす条件','cond'],[!$('act').value.trim(),'どう動かす','act']];
+  need.forEach(function(x){ $(x[2]).classList.toggle('miss',x[0]); });
+  var miss=need.filter(function(x){return x[0];});
+  if(!miss.length){
+    $('save-status').className='';
+    return true;
+  }
+  $('save-status').className='ng';
+  $('save-status').textContent='あと'+miss.length+'つ ―― '+miss.map(function(x){return x[1];}).join(' ／ ')+' をうめると保存できます（赤い枠のところ）。';
   return false;
 }
+['cond','act'].forEach(function(id){ $(id).addEventListener('input',function(){ this.classList.remove('miss'); }); });
 /* 上書き（更新）。読み戻していないときは、ふつうに新規保存 */
 $('save').onclick=function(){
   if(!saveGateOk()) return;
@@ -2287,7 +2333,7 @@ $('save').onclick=function(){
   }else{
     m.id = newMemoId();
     a.unshift(m);
-    if(saveMemos(a)){ editId=m.id; renderSaved(); $('save-status').textContent='このブラウザに保存しました。'; }
+    if(saveMemos(a)){ editId=m.id; renderSaved(); $('save-status').textContent='このブラウザに保存しました。'+(m.theme?'':'（「解決したい問題・テーマ」も書いておくと、あとで見返しやすい）'); }
   }
 };
 /* 別案として保存。元のものはそのまま残し、以後は新しいほうを編集する */
@@ -2303,7 +2349,7 @@ $('save-new').onclick=function(){
   }
 };
 document.querySelectorAll('.choose').forEach(function(b){b.onclick=function(){
-  state.type=b.dataset.choose;state.q='';state.cat='';$('q').value='';renderChips();renderList();showTab('find');window.scrollTo(0,0);
+  state.type=b.dataset.choose;state.q='';state.cat='';state.from0=false;$('q').value='';renderChips();renderList();showTab('find');window.scrollTo(0,0);
 };});
 $('reset').onclick=function(){
   if(!confirm('入力中の設計をクリアしますか？ 保存したメモは残ります。')) return;
@@ -3042,6 +3088,26 @@ $('t-ask').onclick = async function(){
   }
 };
 
+/* 黒いわくの文をワークシートに貼れるよう、文字だけをコピーする（2026-12-01）。
+   clipboard が使えない端末では、わくの中を選んだ状態にして Ctrl+C をうながす */
+function copyBox(boxId, msgId, okMsg){
+  var el=$(boxId), text=(el.innerText||el.textContent||'').trim();
+  function pick(){
+    var r=document.createRange(); r.selectNodeContents(el);
+    var sel=window.getSelection(); sel.removeAllRanges(); sel.addRange(r);
+    $(msgId).textContent='文を選びました。Ctrl+C でコピーしてください。';
+  }
+  try{
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(text).then(function(){ $(msgId).textContent=okMsg; }, pick);
+      return;
+    }
+  }catch(e){}
+  pick();
+}
+$('m-copy').onclick=function(){ copyBox('m-sentence','m-copymsg','コピーしました。ワークシートに Ctrl+V で貼ろう。'); };
+$('sent-copy').onclick=function(){ copyBox('sent','sent-copymsg','コピーしました。ワークシートに Ctrl+V で貼ろう。'); };
+
 /* コピー。学校のパソコンでは clipboard が使えないことがあるので、
    そのときは選択状態にして手でコピーしてもらう */
 function tCopy(id, msgEl, okMsg){
@@ -3658,10 +3724,10 @@ function m0NewDeck(){
 
 /* ---- 入口の出しわけ ---- */
 var M0MODES=[
- {k:'genie',  nm:'ジーニーに当ててもらう', d:'いろいろな分野から、質問に答えて困りごとをしぼる。近い候補から選んでもよい。'},
- {k:'aruaru', nm:'なんにも思いつかない', d:'カードを見て「ある／ない」を押すだけ。えらぶのは、考えつくよりずっと簡単。'},
- {k:'basho',  nm:'場所なら言える',       d:'知っている場所をえらぶと、そこで起きがちなことが出る。'},
- {k:'gyaku',  nm:'作りたい物はある',     d:'「自動ドアを作りたい」から、だれが何に困っているのかへ戻る。'}
+ {k:'genie',  nm:'ジーニーの質問に答える', d:'「はい・いいえ」で答えていくと、困りごとを当ててくれる。近い候補から選んでもよい。'},
+ {k:'aruaru', nm:'カードに「ある・ない」で答える', d:'困りごとのカードを読んで押すだけ。なんにも思いつかない人はここから。'},
+ {k:'basho',  nm:'場所からえらぶ',       d:'知っている場所をえらぶと、そこで起きがちなことが出る。'},
+ {k:'gyaku',  nm:'作りたい物から考える', d:'「自動ドアを作りたい」から、だれが何に困っているのかへ戻る。'}
 ];
 function m0RenderModes(){
   $('m-modes').innerHTML = M0MODES.map(function(x){
@@ -3671,7 +3737,8 @@ function m0RenderModes(){
          + '<b>'+esc(x.nm)+'</b><span>'+esc(x.d)+'</span></button>';
   }).join('');
   Array.prototype.forEach.call($('m-modes').querySelectorAll('.m-mode'),function(b){
-    b.onclick=function(){ m0.mode=(m0.mode===b.dataset.m)?'':b.dataset.m; m0RenderModes(); m0RenderWork(); m0Save(); };
+    b.onclick=function(){ m0.mode=(m0.mode===b.dataset.m)?'':b.dataset.m; m0RenderModes(); m0RenderWork(); m0Save();
+      if(m0.mode && $('m-work') && !$('m-work').hidden) $('m-work').scrollIntoView({behavior:'smooth',block:'start'}); };
   });
 }
 
@@ -3820,7 +3887,7 @@ function m0Fill(){
 }
 function m0RenderKata(){
   $('m-katas').innerHTML = KATA.map(function(k){
-    return '<button type="button" class="chip'+(m0.kt===k.k?' act':'')+'" data-k="'+k.k+'" aria-pressed="'+(m0.kt===k.k)+'">'+esc(k.nm)+'</button>';
+    return '<button type="button" class="chip m-kchip'+(m0.kt===k.k?' act':'')+'" data-k="'+k.k+'" aria-pressed="'+(m0.kt===k.k)+'">'+esc(k.nm)+'<small>'+esc(k.d.split('。')[0])+'</small></button>';
   }).join('');
   Array.prototype.forEach.call($('m-katas').querySelectorAll('.chip'),function(b){
     b.onclick=function(){ m0.kt=(m0.kt===b.dataset.k)?'':b.dataset.k; m0RenderKata(); m0Save(); m0Gate(); };
@@ -3857,7 +3924,7 @@ function m0Gate(){
   var miss=M0REQ.filter(function(p){ return !String(m0[p[0]]||'').trim(); }).map(function(p){ return p[1]; });
   if(!m0.kt) miss.push('こまりごとの型');
   var ok = miss.length===0;
-  ['m-go-find','m-go-memo','m-go-stuck','m-print'].forEach(function(id){ if($(id)) $(id).disabled=!ok; });
+  ['m-go-find','m-go-memo','m-go-stuck','m-print','m-copy'].forEach(function(id){ if($(id)) $(id).disabled=!ok; });
   $('m-gate').className='gate'+(ok?' ok':'');
   $('m-gate').textContent = ok
     ? 'そろいました。下のボタンが押せます。'
@@ -3902,9 +3969,23 @@ function m0Wak(){
 
 /* ---- 出口。①④⑤へ引きわたす ---- */
 function m0GoFind(){
-  $('q').value = m0.wakaru; state.q = m0.wakaru; state.cat=''; state.type='';
+  /* 主ボタンの道（①→④）でも、作った文が④のテーマに届くように。書いてあれば上書きしない */
+  if(!$('theme').value.trim()){
+    $('theme').value = m0Sentence();
+    if(typeof renderSentence==='function') renderSentence();
+  }
+  /* 「何が分かれば」は気づく側（センサ）の言葉。アクションの列にかけると的外れになるので、
+     アクション装置は下の「どう助ける？」の種類ボタンからえらばせる */
+  $('q').value = m0.wakaru; state.q = m0.wakaru; state.cat=''; state.type='s'; state.from0=true;
   renderChips(); renderList(); showTab('find');
-  $('q').scrollIntoView({behavior:'smooth',block:'center'});
+  $('count').scrollIntoView({behavior:'smooth',block:'start'});
+}
+/* ⓪で「知らせて／動いて」を選んでいれば、その種類を先に出す */
+function actCatsOrder(){
+  var pref = m0.dousa==='shirase' ? ['見せる・音で知らせる','遠くへ伝える・電源']
+           : m0.dousa==='ugoka'   ? ['動かす・回す','水・温度・湿度'] : [];
+  return pref.filter(function(c){return CATS_A.indexOf(c)>=0;})
+    .concat(CATS_A.filter(function(c){return pref.indexOf(c)<0;}));
 }
 function m0GoMemo(){
   $('theme').value = m0Sentence();
@@ -3920,7 +4001,7 @@ function m0GoStuck(){
       + m0.wakaru + ' が分かればよいと考えた。'
       + (m0.dousa ? ' '+(M0DOUSA.filter(function(r){return r[0]===m0.dousa;})[0]||['',''])[1]+'と思う。' : '');
   }
-  gkind = 'idea';
+  gkind = 'dev';
   gRender(); gSync(); showTab('stuck');
   $('g-stuck').focus();
 }
@@ -4132,6 +4213,21 @@ function gnRank(w){
     .filter(function(id){ return w[id]>0; })
     .sort(function(a,b){ return w[b]-w[a]; });
 }
+/* 当てはまるカードがほぼ同じ（重なり75%以上）の質問は、聞いたことにする。
+   「水やお湯、雨、しめりけが出てくる話？」のすぐ後に「『水・雨・湿り気』に関係する？」が出ていた（2026-12-01） */
+var gnSetCache={};
+function gnSet(k){
+  if(gnSetCache[k]) return gnSetCache[k];
+  var s={},n=0;
+  TANE.forEach(function(t){ if(GN_PROFILE[t.id] && GN_PROFILE[t.id][k]){ s[t.id]=1; n++; } });
+  return (gnSetCache[k]={s:s,n:n});
+}
+function gnSame(a,b){
+  var A=gnSet(a),B=gnSet(b),i=0;
+  for(var id in A.s) if(B.s[id]) i++;
+  var u=A.n+B.n-i;
+  return u>0 && i/u>=0.75;
+}
 /* 次の一手。rnd は検査で決まった並びにするために差しかえられるようにしてある */
 function gnNext(h, rnd, topic){
   rnd = rnd || Math.random;
@@ -4144,9 +4240,11 @@ function gnNext(h, rnd, topic){
   var tot=rank.reduce(function(s,id){return s+w[id];},0), share=w[rank[0]]/tot;
   if(info>=GN_MINQ && share>=GN_SURE && (!rank[1] || w[rank[0]]>=w[rank[1]]*3)) return {g:rank[0]};
   var asked={}; h.forEach(function(x){if(x.q) asked[x.q]=1;});
+  var askedK=Object.keys(asked);
   var sc=[];
   GN_Q.forEach(function(Q){
     if(asked[Q.k]) return;
+    if(askedK.some(function(k){ return gnSame(k,Q.k); })) return;
     var y=0; rank.forEach(function(id){if(GN_PROFILE[id][Q.k]) y+=w[id];});
     var p=y/tot;
     if(p<.03 || p>.97) return;
@@ -4615,6 +4713,7 @@ function eqRefresh(){
   $('eq-summary').textContent=text;
   $('eq-pill-tx').textContent = room ? ('受付 '+room.id+' ・ 使える装置 '+count.yes+' / '+DEV.length) : '受付：未接続';
   $('eq-pill').classList.toggle('on',!!room);
+  $('eq-shared').classList.toggle('off',!room && !tuser);
   $('eq-connect').hidden=hideConnect;
   $('eq-code').value=$('g-code').value;
   $('eq-showall').checked=eqShowAll;
@@ -4625,6 +4724,7 @@ function eqRefresh(){
 }
 function eqMemoNote(){
   var room=eqRoom(), notes=[];
+  if(!room){ $('eq-memo').textContent=''; return; }
   [memo.s,memo.a].forEach(function(n){
     var v=DEV.find(function(x){return x.n===n;});
     if(v) notes.push(v.n+'：'+EQ_LABEL[eqStatus(v)]);
@@ -4738,7 +4838,9 @@ waitFb(function(){
 });
 
 /* 検索 */
-$('q').addEventListener('input',function(){ state.q=this.value; if(curTab!=='find') showTab('find'); renderList(); });
+/* 打ち始めたら種類の絞りこみを外す。「どう助ける？」で種類を押したあと「ひとがくる」と打つと0件になっていた（2026-12-01） */
+$('q').addEventListener('input',function(){ state.q=this.value; state.from0=false;
+  if(state.cat && this.value){ state.cat=''; state.type=''; renderChips(); } if(curTab!=='find') showTab('find'); renderList(); });
 Array.prototype.forEach.call(document.querySelectorAll('#searchhint .hw'),function(b){
   b.onclick=function(){ $('q').value=b.textContent; state.q=b.textContent; state.cat=''; state.type=''; renderChips(); renderList(); window.scrollTo(0,0); };
 });
