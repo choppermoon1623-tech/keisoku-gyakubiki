@@ -236,7 +236,8 @@ ok("①でさがす → 炎センサが出る", d.querySelector("#list h3:not(.g
 /* 2026-12-01 追加（Fable 指摘1・4） */
 ok("①でさがす → センサの列だけ検索し、アクションは種類のボタンで出す",
   d.querySelectorAll("#list .ghead.a").length === 1 && d.querySelectorAll("#list [data-acat]").length >= 4);
-ok("①でさがす → 主ボタンの道でも④のテーマに文が入る", $("theme").value.indexOf("ストーブがついたままか") >= 0, $("theme").value);
+/* ④のテーマは文の前半（だれが・いつ・何に）だけ。「わたしが解決したい問題は〜です。」に入れても文になるように（2026-12-04） */
+ok("①でさがす → 主ボタンの道でも④のテーマに文が入る", $("theme").value.indexOf("ストーブを消したか分からなくて気になる") >= 0 && $("theme").value.indexOf("分かれば") < 0, $("theme").value);
 d.querySelector("#list [data-acat]").click();
 ok("種類のボタン → アクション装置が出る", d.querySelectorAll("#list h3:not(.ghead)").length > 0 &&
   [...d.querySelectorAll("#list .ghead")].every(g => g.classList.contains("a")));
@@ -250,7 +251,8 @@ $("theme").value = "";
 $("t-find0").click();
 $("m-go-memo").click();
 ok("④のテーマに入れる → ④が開く", shown($("p-memo")));
-ok("④のテーマに文が入る", $("theme").value.indexOf("ストーブがついたままか") >= 0, $("theme").value);
+/* ④のテーマは文の前半（だれが・いつ・何に）だけ。「わたしが解決したい問題は〜です。」に入れても文になるように（2026-12-04） */
+ok("④のテーマに文が入る", $("theme").value.indexOf("ストーブを消したか分からなくて気になる") >= 0 && $("theme").value.indexOf("分かれば") < 0, $("theme").value);
 
 $("t-find0").click();
 $("m-go-stuck").click();
